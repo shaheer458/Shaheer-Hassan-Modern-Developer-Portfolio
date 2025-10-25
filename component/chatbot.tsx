@@ -1,6 +1,6 @@
 "use client";
 import React, { useState, useRef, useEffect } from "react";
-import { MessageCircle, X } from "lucide-react";
+import { MessageCircle, X, Send } from "lucide-react";
 import { useRouter } from "next/navigation";
 
 const Chatbot = () => {
@@ -18,7 +18,6 @@ const Chatbot = () => {
   const handleSend = async () => {
     if (!input.trim()) return;
 
-    // Add user message
     setMessages((prev) => [...prev, { sender: "user", text: input }]);
 
     try {
@@ -32,22 +31,21 @@ const Chatbot = () => {
 
       const data = await res.json();
 
-      // Handle special navigation intents
-      if (data.intent === "projects") {
-        router.push("/projects");
-      } else if (data.intent === "skills") {
-        router.push("/skills");
-      } else {
+      if (data.intent === "projects") router.push("/projects");
+      else if (data.intent === "skills") router.push("/skills");
+      else {
         setMessages((prev) => [
           ...prev,
           { sender: "bot", text: data.reply || "No reply from server." },
         ]);
       }
     } catch (error: any) {
-      console.error("Chatbot error:", error);
       setMessages((prev) => [
         ...prev,
-        { sender: "bot", text: `⚠️ Sorry, I couldn't process that request. ${error.message || ""}` },
+        {
+          sender: "bot",
+          text: `⚠️ Sorry, I couldn't process that request. ${error.message || ""}`,
+        },
       ]);
     }
 
@@ -56,160 +54,227 @@ const Chatbot = () => {
 
   return (
     <div>
-  {/* Floating Chat Icon */}
-  {!isOpen && (
-    <button
-      onClick={() => setIsOpen(true)}
-      style={{
-        position: "fixed",
-        bottom: "24px",
-        right: "24px",
-        background: "linear-gradient(135deg, #06b6d4, #3b82f6)",
-        color: "white",
-        border: "none",
-        borderRadius: "50%",
-        padding: "16px",
-        boxShadow: "0 8px 20px rgba(0,0,0,0.3)",
-        cursor: "pointer",
-        transition: "transform 0.3s",
-      }}
-      onMouseEnter={(e) => (e.currentTarget.style.transform = "scale(1.1)")}
-      onMouseLeave={(e) => (e.currentTarget.style.transform = "scale(1)")}
-    >
-      <MessageCircle size={28} />
-    </button>
-  )}
-
-  {/* Chat Window */}
-  {isOpen && (
-    <div
-      style={{
-        position: "fixed",
-        bottom: "80px",
-        right: "24px",
-        width: "80%", // default mobile size
-        maxWidth: "420px", // large screen limit
-        height: "60vh", // responsive height
-        maxHeight: "500px",
-        backgroundColor: "#1e293b",
-        borderRadius: "20px",
-        boxShadow: "0 8px 25px rgba(0,0,0,0.5)",
-        display: "flex",
-        flexDirection: "column",
-        overflow: "hidden",
-        border: "1px solid #334155",
-      }}
-    >
-      {/* Header */}
-      <div
-        style={{
-          display: "flex",
-          justifyContent: "space-between",
-          alignItems: "center",
-          padding: "12px 16px",
-          background: "linear-gradient(90deg, #334155, #1e293b)",
-          borderBottom: "1px solid #334155",
-        }}
-      >
-        <h3 style={{ color: "white", fontWeight: 600, fontSize: "14px" }}>
-          💬 My Chatbot
-        </h3>
+      {/* Floating Button */}
+      {!isOpen && (
         <button
-          onClick={() => setIsOpen(false)}
-          style={{
-            background: "none",
-            border: "none",
-            color: "#94a3b8",
-            cursor: "pointer",
-          }}
-          onMouseEnter={(e) => (e.currentTarget.style.color = "white")}
-          onMouseLeave={(e) => (e.currentTarget.style.color = "#94a3b8")}
+          onClick={() => setIsOpen(true)}
+          className="chat-btn"
         >
-          <X size={20} />
+          <MessageCircle size={26} />
         </button>
-      </div>
+      )}
 
-      {/* Messages */}
-      <div
-        style={{
-          flex: 1,
-          padding: "12px",
-          overflowY: "auto",
-          display: "flex",
-          flexDirection: "column",
-        }}
-      >
-        {messages.map((msg, i) => (
-          <div
-            key={i}
-            style={{
-              padding: "8px 12px",
-              borderRadius: "16px",
-              maxWidth: "80%",
-              marginBottom: "8px",
-              alignSelf:
-                msg.sender === "user" ? "flex-end" : "flex-start",
-              backgroundColor:
-                msg.sender === "user" ? "#06b6d4" : "#334155",
-              color: msg.sender === "user" ? "white" : "#e2e8f0",
-              wordBreak: "break-word",
-              fontSize: "14px",
-            }}
-          >
-            {msg.text}
+      {/* Chat Window */}
+      {isOpen && (
+        <div className="chat-window">
+          {/* Header */}
+          <div className="chat-header">
+            <h3>🤖 Anwel — AI Assistant</h3>
+            <button onClick={() => setIsOpen(false)} className="chat-close">
+              <X size={20} />
+            </button>
           </div>
-        ))}
-        <div ref={messagesEndRef}></div>
-      </div>
 
-      {/* Input */}
-      <div
-        style={{
-          display: "flex",
-          borderTop: "1px solid #334155",
-        }}
-      >
-        <input
-          type="text"
-          value={input}
-          onChange={(e) => setInput(e.target.value)}
-          onKeyDown={(e) => e.key === "Enter" && handleSend()}
-          placeholder="Type your message..."
-          style={{
-            flex: 1,
-            padding: "10px 12px",
-            backgroundColor: "#1e293b",
-            color: "white",
-            border: "none",
-            outline: "none",
-            fontSize: "14px",
-          }}
-        />
-        <button
-          onClick={handleSend}
-          style={{
-            padding: "0 16px",
-            backgroundColor: "#06b6d4",
-            color: "white",
-            border: "none",
-            cursor: "pointer",
-            fontWeight: 500,
-            transition: "background 0.3s",
-          }}
-          onMouseEnter={(e) =>
-            (e.currentTarget.style.backgroundColor = "#3b82f6")
+          {/* Messages */}
+          <div className="chat-messages">
+            {messages.map((msg, i) => (
+              <div
+                key={i}
+                className={`chat-bubble ${
+                  msg.sender === "user" ? "user" : "bot"
+                }`}
+              >
+                {msg.text}
+              </div>
+            ))}
+            <div ref={messagesEndRef}></div>
+          </div>
+
+          {/* Input Area */}
+          <div className="chat-input">
+            <input
+              type="text"
+              placeholder="Type your message..."
+              value={input}
+              onChange={(e) => setInput(e.target.value)}
+              onKeyDown={(e) => e.key === "Enter" && handleSend()}
+            />
+            <button onClick={handleSend} className="send-btn">
+              <Send size={18} />
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* Styles */}
+      <style jsx>{`
+        /* Floating Chat Button */
+        .chat-btn {
+          position: fixed;
+          bottom: 24px;
+          right: 24px;
+          background: linear-gradient(135deg, #06b6d4, #3b82f6);
+          color: white;
+          border: none;
+          border-radius: 50%;
+          padding: 16px;
+          box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4),
+            0 0 20px rgba(56, 189, 248, 0.6);
+          cursor: pointer;
+          transition: all 0.3s ease;
+          z-index: 50;
+        }
+        .chat-btn:hover {
+          transform: scale(1.1);
+          box-shadow: 0 0 25px rgba(34, 211, 238, 0.8);
+        }
+
+        /* Chat Window */
+        .chat-window {
+          position: fixed;
+          bottom: 80px;
+          right: 24px;
+          width: 90%;
+          max-width: 420px;
+          height: 60vh;
+          max-height: 520px;
+          background: rgba(15, 23, 42, 0.95);
+          border-radius: 20px;
+          border: 1px solid rgba(56, 189, 248, 0.2);
+          box-shadow: 0 0 40px rgba(34, 211, 238, 0.2),
+            0 0 70px rgba(0, 0, 0, 0.7);
+          display: flex;
+          flex-direction: column;
+          overflow: hidden;
+          backdrop-filter: blur(10px);
+          animation: fadeIn 0.3s ease forwards;
+          z-index: 100;
+        }
+
+        /* Header */
+        .chat-header {
+          background: linear-gradient(90deg, #0c316d, #02213f);
+          color: #f8fafc;
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          padding: 12px 16px;
+          font-weight: 600;
+          font-size: 14px;
+          border-bottom: 1px solid rgba(56, 189, 248, 0.2);
+        }
+
+        .chat-close {
+          background: none;
+          border: none;
+          color: #94a3b8;
+          cursor: pointer;
+          transition: color 0.2s ease;
+        }
+        .chat-close:hover {
+          color: #f8fafc;
+        }
+
+        /* Messages */
+        .chat-messages {
+          flex: 1;
+          padding: 14px;
+          overflow-y: auto;
+          display: flex;
+          flex-direction: column;
+          gap: 10px;
+          scrollbar-width: thin;
+          scrollbar-color: #334155 transparent;
+        }
+
+        .chat-bubble {
+          padding: 10px 14px;
+          border-radius: 16px;
+          max-width: 80%;
+          word-break: break-word;
+          font-size: 14px;
+          line-height: 1.5;
+          animation: slideUp 0.25s ease;
+        }
+
+        .chat-bubble.user {
+          align-self: flex-end;
+          background: linear-gradient(135deg, #06b6d4, #3b82f6);
+          color: white;
+          box-shadow: 0 0 10px rgba(56, 189, 248, 0.3);
+        }
+
+        .chat-bubble.bot {
+          align-self: flex-start;
+          background: rgba(51, 65, 85, 0.7);
+          color: #e2e8f0;
+          border: 1px solid rgba(56, 189, 248, 0.15);
+        }
+
+        /* Input */
+        .chat-input {
+          display: flex;
+          border-top: 1px solid rgba(56, 189, 248, 0.2);
+          background: rgba(15, 23, 42, 0.95);
+        }
+
+        .chat-input input {
+          flex: 1;
+          padding: 10px 12px;
+          background: transparent;
+          border: none;
+          color: #f1f5f9;
+          font-size: 14px;
+          outline: none;
+        }
+
+        .send-btn {
+          background: linear-gradient(135deg, #22d3ee, #3b82f6);
+          color: white;
+          border: none;
+          padding: 0 18px;
+          cursor: pointer;
+          border-radius: 0 12px 12px 0;
+          transition: all 0.3s ease;
+        }
+
+        .send-btn:hover {
+          background: linear-gradient(135deg, #3b82f6, #0ea5e9);
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+          from {
+            opacity: 0;
+            transform: translateY(20px);
           }
-          onMouseLeave={(e) =>
-            (e.currentTarget.style.backgroundColor = "#06b6d4")
+          to {
+            opacity: 1;
+            transform: translateY(0);
           }
-        >
-          Send
-        </button>
-      </div>
+        }
+
+        @keyframes slideUp {
+          from {
+            opacity: 0;
+            transform: translateY(5px);
+          }
+          to {
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+          .chat-window {
+            right: 12px;
+            bottom: 70px;
+            height: 65vh;
+          }
+        }
+      `}</style>
     </div>
-  )}
-</div>
-
   );
 };
 

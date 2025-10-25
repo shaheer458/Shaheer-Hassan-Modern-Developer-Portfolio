@@ -5,27 +5,40 @@ import React, { useState, useEffect } from "react";
 const Header = () => {
   const [menuOpen, setMenuOpen] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
 
   useEffect(() => {
     const handleResize = () => setIsMobile(window.innerWidth < 768);
+    const handleScroll = () => setIsScrolled(window.scrollY > 20);
+
     handleResize();
     window.addEventListener("resize", handleResize);
-    return () => window.removeEventListener("resize", handleResize);
+    window.addEventListener("scroll", handleScroll);
+
+    return () => {
+      window.removeEventListener("resize", handleResize);
+      window.removeEventListener("scroll", handleScroll);
+    };
   }, []);
 
-  // ✅ Only professional and catchy pages
   const navItems = ["Home", "About", "Projects", "Skills", "Contact"];
 
   return (
     <header
       style={{
-        background: "linear-gradient(90deg, #0f172a, #1e293b, #0f172a)",
-        color: "white",
-        position: "sticky",
+        position: "absolute",
         top: 0,
-        zIndex: 100,
-        boxShadow: "0 4px 12px rgba(0,0,0,0.6)",
+        left: 0,
         width: "100%",
+        zIndex: 100,
+        background: isScrolled
+          ? "linear-gradient(135deg, #02213fff, #0c316dff, #000207ff)"
+          : "linear-gradient(135deg, #02213fff, #0c316dff, #000207ff)",
+        color: "#fff",
+        transition: "all 0.3s ease-in-out",
+        boxShadow: isScrolled
+          ? "0 4px 14px rgba(0,0,0,0.45)"
+          : "0 2px 10px rgba(0,0,0,0.25)",
       }}
     >
       <div
@@ -33,53 +46,12 @@ const Header = () => {
           maxWidth: "1200px",
           margin: "0 auto",
           display: "flex",
-          justifyContent: "space-between",
+          justifyContent: "center",
           alignItems: "center",
           padding: "1rem 1.5rem",
         }}
       >
-        {/* Logo / Brand */}
-        <div
-          style={{
-            fontSize: "1.8rem",
-            fontWeight: 800,
-            color: "#22d3ee",
-            cursor: "pointer",
-            letterSpacing: "1px",
-          }}
-        >
-          Anas<span style={{ color: "#a855f7" }}>Tech</span>
-        </div>
-
-        {/* Desktop Navigation */}
-        {!isMobile && (
-          <nav style={{ display: "flex", gap: "2rem" }}>
-            {navItems.map((item) => (
-              <Link
-                key={item}
-                href={item === "Home" ? "/" : `/${item.toLowerCase()}`}
-                style={{
-                  cursor: "pointer",
-                  fontWeight: 500,
-                  color: "white",
-                  transition: "0.3s",
-                  textDecoration: "none",
-                  fontSize: "1rem",
-                }}
-                onMouseEnter={(e) =>
-                  (e.currentTarget.style.color = "#22d3ee")
-                }
-                onMouseLeave={(e) =>
-                  (e.currentTarget.style.color = "white")
-                }
-              >
-                {item}
-              </Link>
-            ))}
-          </nav>
-        )}
-
-        {/* Mobile Hamburger */}
+        {/* Mobile Menu Icon */}
         {isMobile && (
           <button
             onClick={() => setMenuOpen(!menuOpen)}
@@ -89,22 +61,64 @@ const Header = () => {
               background: "none",
               border: "none",
               cursor: "pointer",
+              position: "absolute",
+              left: "1.5rem",
             }}
           >
-            ☰
+            {menuOpen ? "✕" : "☰"}
           </button>
+        )}
+
+        {/* Desktop Navigation */}
+        {!isMobile && (
+          <nav
+            style={{
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              gap: "2.5rem",
+            }}
+          >
+            {navItems.map((item) => (
+              <Link
+                key={item}
+                href={item === "Home" ? "/" : `/${item.toLowerCase()}`}
+                style={{
+                  padding: "0.5rem 1rem",
+                  color: "#fff",
+                  fontWeight: 500,
+                  textDecoration: "none",
+                  fontSize: "1.2rem",
+                  letterSpacing: "0.5px",
+                  transition: "color 0.3s ease, transform 0.2s ease",
+                }}
+                onMouseEnter={(e) => {
+                  e.currentTarget.style.color = "#22d3ee";
+                  e.currentTarget.style.transform = "translateY(-2px)";
+                }}
+                onMouseLeave={(e) => {
+                  e.currentTarget.style.color = "#fff";
+                  e.currentTarget.style.transform = "translateY(0)";
+                }}
+              >
+                {item}
+              </Link>
+            ))}
+          </nav>
         )}
       </div>
 
-      {/* Mobile Dropdown Menu */}
+      {/* Mobile Dropdown */}
       {isMobile && menuOpen && (
         <div
           style={{
-            background: "#1e293b",
-            padding: "1rem",
+            background: "linear-gradient(135deg, #02213fff, #0c316dff, #000207ff)",
+            padding: "1.2rem 1.5rem",
             display: "flex",
             flexDirection: "column",
+            alignItems: "center",
             gap: "1rem",
+            boxShadow: "0 6px 18px rgba(0,0,0,0.6)",
           }}
         >
           {navItems.map((item) => (
@@ -112,19 +126,16 @@ const Header = () => {
               key={item}
               href={item === "Home" ? "/" : `/${item.toLowerCase()}`}
               style={{
-                cursor: "pointer",
-                color: "white",
+                color: "#fff",
                 fontWeight: 500,
                 textDecoration: "none",
                 fontSize: "1.1rem",
+                letterSpacing: "0.4px",
+                transition: "color 0.3s ease",
               }}
               onClick={() => setMenuOpen(false)}
-              onMouseEnter={(e) =>
-                (e.currentTarget.style.color = "#22d3ee")
-              }
-              onMouseLeave={(e) =>
-                (e.currentTarget.style.color = "white")
-              }
+              onMouseEnter={(e) => (e.currentTarget.style.color = "#22d3ee")}
+              onMouseLeave={(e) => (e.currentTarget.style.color = "#fff")}
             >
               {item}
             </Link>

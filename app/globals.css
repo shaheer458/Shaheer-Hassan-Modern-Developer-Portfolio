@@ -1,1 +1,12 @@
-:root{--bg:#0f1724;--surface:#0b1220;--text:#e6eef8}
+:root{--bg:#0f1724;--surface:#0b1220;--text:#e6eef8}html {
+  scroll-behavior: smooth;
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+}

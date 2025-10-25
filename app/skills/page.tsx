@@ -5,44 +5,31 @@ const Skills = () => {
   const skills = [
     {
       category: "Programming Languages",
-      items: ["JavaScript (ES6+)", "TypeScript", "Python", "C++"],
+      items: ["Python", "JavaScript (ES6+)", "TypeScript", "C++"],
     },
     {
       category: "Frontend Development",
-      items: ["React.js", "Next.js", "Tailwind CSS", "HTML5", "CSS3"],
+      items: ["Next.js", "React.js", "Tailwind CSS", "HTML5", "CSS3"],
     },
     {
       category: "Backend & Databases",
       items: [
+        "Flask",
         "Node.js",
         "Express.js",
-        "Flask",
-        "MongoDB",
-        "PostgreSQL",
         "MySQL",
-        "Firebase (Firestore, Auth, Hosting)",
-        "Sanity.io (Headless CMS)",
+        "Firebase",
+        "Sanity CMS",
       ],
     },
     {
-      category: "AI & Emerging Tech",
+      category: "AI & NLP Tools",
       items: [
-        "Generative AI",
-        "Agentic AI & SDKs",
-        "Chatbots & Voice Assistants",
-        "Machine Learning Models",
-        "Web 3.0 & Blockchain Basics",
-      ],
-    },
-    {
-      category: "AI/ML Frameworks & Tools",
-      items: [
-        "Streamlit",
-        "Chainlit",
+        "PyTorch",
         "LangChain",
         "OpenAI API",
-        "Hugging Face Transformers",
-        "Jupyter Notebook",
+        "Streamlit",
+        "Chainlit",
       ],
     },
     {
@@ -50,111 +37,120 @@ const Skills = () => {
       items: [
         "Git & GitHub",
         "VS Code",
-        "Figma",
-        "Postman",
-        "Docker",
         "Vercel",
         "Netlify",
-        "Railway",
-        "XAMPP",
+        "Figma",
       ],
     },
   ];
 
   return (
-    <section
-      style={{
-        minHeight: "100vh",
-        background: "linear-gradient(135deg, #0f172a, #1e293b, #0f2027)",
-        color: "white",
-        padding: "5rem 2rem",
-        textAlign: "center",
-      }}
-    >
-      <h1
-        style={{
-          fontSize: "3rem",
-          fontWeight: 800,
-          marginBottom: "1rem",
-          color: "#22d3ee",
-        }}
-      >
-        Skills & Expertise
-      </h1>
-      <p
-        style={{
-          fontSize: "1.2rem",
-          color: "#9ca3af",
-          marginBottom: "3rem",
-        }}
-      >
-        A blend of technical expertise, AI innovation, and full-stack
-        development skills to craft scalable and intelligent applications.
+    <section className="skills-section">
+      {/* Heading */}
+      <h1 className="skills-heading">Skills & Expertise</h1>
+      <p className="skills-subtitle">
+        I specialize in combining <strong>AI, NLP,</strong> and{" "}
+        <strong>full-stack development</strong> to create intelligent,
+        user-centric web experiences that blend creativity with technology.
       </p>
 
-      {/* ✅ Responsive Grid */}
+      {/* Grid Layout */}
       <div className="skills-grid">
         {skills.map((skill, index) => (
-          <div
-            key={index}
-            className="skill-card"
-          >
+          <div key={index} className="skill-card">
             <h3>{skill.category}</h3>
             <ul>
               {skill.items.map((item, i) => (
-                <li key={i}>✅ {item}</li>
+                <li key={i}>✦ {item}</li>
               ))}
             </ul>
           </div>
         ))}
       </div>
 
-      {/* ✅ Styles */}
+      {/* Styles */}
       <style jsx>{`
+        .skills-section {
+          min-height: 100vh;
+          background: linear-gradient(135deg, #02213f, #0c316d, #000207);
+          color: #f8fafc;
+          padding: 6rem 2rem;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          text-align: center;
+          justify-content: center;
+          scroll-margin-top: 5rem;
+        }
+
+        .skills-heading {
+          font-size: clamp(2rem, 5vw, 3rem);
+          font-weight: 800;
+          background: linear-gradient(90deg, #ffffff, #ffffff);
+          -webkit-background-clip: text;
+          -webkit-text-fill-color: transparent;
+          margin-bottom: 1rem;
+        }
+
+        .skills-subtitle {
+          font-size: clamp(1rem, 2.3vw, 1.15rem);
+          color: #cbd5e1;
+          margin-bottom: 3rem;
+          max-width: 800px;
+          line-height: 1.8;
+        }
+
         .skills-grid {
           display: grid;
-          grid-template-columns: 1fr;
-          gap: 25px;
+          grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+          gap: 2rem;
           max-width: 1200px;
-          margin: 0 auto;
+          width: 100%;
+          margin-top: 1rem;
         }
 
         .skill-card {
-          background: #1e293b;
+          background: rgba(255, 255, 255, 0.05);
           padding: 2rem;
-          border-radius: 14px;
+          border-radius: 18px;
+          border: 1px solid rgba(255, 255, 255, 0.1);
           box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5);
+          transition: all 0.3s ease;
           text-align: left;
-          transition: transform 0.3s ease, box-shadow 0.3s ease;
         }
 
         .skill-card:hover {
           transform: translateY(-6px);
-          box-shadow: 0 12px 24px rgba(0, 0, 0, 0.7);
+          box-shadow: 0 12px 25px rgba(0, 0, 0, 0.6);
+          border-color: rgba(56, 189, 248, 0.4);
         }
 
         .skill-card h3 {
-          color: #22d3ee;
-          font-size: 1.5rem;
-          font-weight: 700;
+          color: #38bdf8;
+          font-size: 1.4rem;
           margin-bottom: 1rem;
         }
 
         .skill-card ul {
-          color: #9ca3af;
-          font-size: 1rem;
+          list-style: none;
+          padding: 0;
+        }
+
+        .skill-card li {
+          color: #e5e7eb;
+          font-size: 1.05rem;
           line-height: 1.8;
         }
 
-        /* ✅ Responsive Breakpoints */
-        @media (min-width: 600px) {
-          .skills-grid {
-            grid-template-columns: repeat(2, 1fr);
+        @media (max-width: 767px) {
+          .skills-section {
+            padding: 4rem 1.5rem;
           }
-        }
-        @media (min-width: 900px) {
           .skills-grid {
-            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+          }
+          .skill-card {
+            padding: 1.5rem;
           }
         }
       `}</style>

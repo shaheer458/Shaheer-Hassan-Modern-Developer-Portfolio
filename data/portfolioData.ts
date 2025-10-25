@@ -1,121 +1,118 @@
 export const portfolioData = {
-
-  education: "Bachelor's in Information Technology, Quest University, 2021-2025",
+  education:
+    "Bachelor’s in Information Technology, Quaid-e-Awam University of Engineering, Science & Technology (QUEST), 2021–2025",
 
   skills: [
-    "JavaScript (ES6+)", "TypeScript", "Python", "React.js", "Next.js",
-    "Firebase", "Firestore", "Node.js", "Express.js", "LangChain", "Chainlit",
-    "Streamlit", "Flask", "Jupyter Notebook"
+    "JavaScript (ES6+)",
+    "TypeScript",
+    "Python",
+    "React.js",
+    "Next.js",
+    "Flask",
+    "Tailwind CSS",
+    "Node.js",
+    "Express.js",
+    "MySQL",
+    "PyTorch",
+    "NLP",
+    "LangChain",
+    "Speech Recognition API",
+    "Firebase",
+    "Streamlit",
+    "Jupyter Notebook",
   ],
 
   projects: [
     {
-      title: "Voice-Based Virtual Assistant",
+      title: "Voice-Based Virtual Assistant (FYP)",
       description:
-        "An AI-powered assistant that leverages NLP and voice recognition to provide real-time responses, task automation, and student support through natural conversations.",
+        "A voice-enabled AI assistant that uses NLP and speech recognition to provide student support, attendance tracking, indoor navigation, and a teacher portal.",
       tech: [
+        "Flask",
+        "PyTorch",
         "Next.js",
-        "TypeScript",
+        "Tailwind CSS",
         "Speech Recognition API",
-        "Node.js",
-        "Firebase",
+        "MySQL",
       ],
       link: "https://final-year-projects-five.vercel.app/",
-      github: "https://github.com/Anas-Rajput12/Final-Year-Project",
-      image: "/images/pic1.png",
+      github: "https://github.com/ShaheerHassan830/Voice-Based-Virtual-Assistant",
+      image: "/images/fyp.png",
     },
     {
       title: "AI Blog Website",
       description:
-        "A smart blogging platform enhanced with AI for content generation, personalized recommendations, and seamless editing with Sanity CMS.",
+        "An AI-powered blogging platform integrating Sanity CMS and Next.js for intelligent content generation, editing, and publishing.",
       tech: ["Next.js", "TypeScript", "Tailwind CSS", "Sanity CMS", "Node.js"],
       link: "https://milestone-3-blog-website.vercel.app/",
-      github: "https://github.com/Anas-Rajput12/Milestone-3-Blog-Website",
-      image: "/images/pic2.png",
-    },
-    {
-      title: "Car Rental Website",
-      description:
-        "A customer-friendly car rental website featuring real-time vehicle listings, booking functionality, and integrated payment gateways.",
-      tech: ["React", "Sanity CMS", "Node.js", "MongoDB"],
-      link: "https://project-rust-pi.vercel.app/",
-      github: "https://github.com/Anas-Rajput12/Hackathon-quarter2",
-      image: "/images/pic4.png",
-    },
-    {
-      title: "Car Rental Dashboard",
-      description:
-        "An admin dashboard for managing vehicles, customers, and bookings with secure authentication, CRUD operations, and analytics insights.",
-      tech: ["Next.js", "Sanity CMS", "Node.js", "MongoDB"],
-      link: "https://project-rust-pi.vercel.app/dashboard",
-      github: "https://github.com/Anas-Rajput12/Hackathon-quarter2/tree/main/app/dashboard",
-      image: "/images/pic5.png",
-    },
-    {
-      title: "Bandage E-Commerce Website",
-      description:
-        "A responsive e-commerce solution offering product listings, cart management, user authentication, and secure checkout workflow.",
-      tech: ["Next.js", "Tailwind CSS", "Sanity CMS", "Node.js", "MongoDB"],
-      link: "https://e-commerce-website-pi-six-88.vercel.app/",
-      github: "https://github.com/Anas-Rajput12/E-commerce-Website",
-      image: "/images/pic3.png",
+      github: "https://github.com/ShaheerHassan830/AI-Blog-Website",
+      image: "/images/blog.png",
     },
     {
       title: "Weather Dashboard",
       description:
-        "A modern weather app that provides live updates, 24-hour forecasts, and a 15-day extended outlook with an intuitive, Google-like UI.",
+        "A modern, responsive weather web app that displays live weather data, hourly forecasts, and a 7-day overview using the OpenWeather API.",
       tech: ["Next.js", "TypeScript", "Tailwind CSS", "OpenWeatherMap API"],
       link: "https://weather-delta-coral.vercel.app/",
-      github: "https://github.com/Anas-Rajput12/Weather",
-      image: "/images/pic 6.png",
+      github: "https://github.com/ShaheerHassan830/Weather-App",
+      image: "/images/weather.png",
+    },
+    {
+      title: "Car Rental Website",
+      description:
+        "A customer-focused car booking web app featuring real-time listings, search filters, and secure checkout functionality.",
+      tech: ["React.js", "Sanity CMS", "Node.js", "MongoDB"],
+      link: "https://project-rust-pi.vercel.app/",
+      github: "https://github.com/ShaheerHassan830/Car-Rental-Website",
+      image: "/images/car.png",
     },
   ],
 
   socials: {
-    github: "https://github.com/Anas-Rajput12",
-    linkedin: "https://linkedin.com/in/muhammad-anas-qadri-a7608a2b7/",
-    email: "muhammadanasqadri2@gmail.com"
+    github: "https://github.com/ShaheerHassan830",
+    linkedin: "https://linkedin.com/in/shaheer-hassan-830",
+    email: "shaheerhassan830@gmail.com",
   },
 
   experience: [
     {
-      role: "Web Developer Intern",
-      company: "High Tech Software House - Nawabshah",
-      duration: "07/2025 - 08/2025",
+      role: "AI/ML Trainee (Ongoing)",
+      company: "Governor Sindh Initiative for GenAI, Web3 & Metaverse",
+      duration: "04/2025 – Present",
       details: [
-        "Worked on building and optimizing web applications.",
-        "Collaborated with senior developers on real-world client projects.",
-        "Improved website performance and user experience.",
+        "Learning and implementing AI, NLP, and Web3 technologies.",
+        "Working on real-world projects and developing AI-driven web solutions.",
+        "Collaborating in study groups to enhance technical expertise.",
+      ],
+    },
+    {
+      role: "Web Developer Intern",
+      company: "Remote Internship – Karachi Base",
+      duration: "06/2024 – 08/2024",
+      details: [
+        "Developed and maintained responsive web applications.",
+        "Worked on UI optimization and backend integration using Flask and MySQL.",
+        "Collaborated remotely with developers and mentors to meet project goals.",
       ],
     },
     {
       role: "Final Year Project (FYP)",
-      company: "Voice-Based Virtual Assistant Tool For Student Support",
-      duration: "11/2024 - 08/2025",
+      company: "Voice-Based Virtual Assistant for Student Support",
+      duration: "11/2024 – 08/2025",
       details: [
-        "Developed an AI-powered voice assistant to help students with academic support.",
-        "Integrated NLP and speech recognition for natural interactions.",
-        "Focused on enhancing learning experiences with automation.",
+        "Led the development of a Python and Next.js-based voice assistant.",
+        "Integrated NLP, speech recognition, and MySQL database systems.",
+        "Built core modules for attendance tracking, indoor navigation, and teacher portal features.",
       ],
     },
     {
-      role: "Web Development Intern",
-      company: "High Tech Software House - Nawabshah",
-      duration: "06/2024 - 08/2024",
-      details: [
-        "Assisted in frontend development using React and CSS.",
-        "Gained experience in backend integration with Firebase.",
-        "Contributed to small-scale client projects.",
-      ],
-    },
-    {
-      role: "Hackathon Project - E-Commerce Website",
-      company: "Governor Sindh Initiative for Web 3.0 and Metaverse (GIAIC)",
+      role: "Hackathon Participant",
+      company: "Governor Sindh Initiative (GIAIC)",
       duration: "2025",
       details: [
-        "Developed a marketplace web app during hackathon.",
-        "Implemented product listing, checkout, and authentication features.",
-        "Worked in a team to build and present the project successfully.",
+        "Built an e-commerce web app using Next.js, Tailwind CSS, and Sanity CMS.",
+        "Implemented product listings, checkout flow, and authentication features.",
+        "Collaborated with teammates to design, code, and deploy the project under tight deadlines.",
       ],
     },
   ],

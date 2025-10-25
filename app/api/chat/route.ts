@@ -1,39 +1,81 @@
 import { NextResponse } from "next/server";
 import portfolioData from "@/data/portfolioData";
 
-let lastIntent: string | null = null; // track last intent
+let lastIntent: string | null = null; // Track last detected intent (for follow-ups)
 
 export async function POST(req: Request) {
   try {
     const { message } = await req.json();
     const lowerMsg = message.toLowerCase();
-    let reply = "I'm not sure about that. Can you ask about my skills, projects, or experience?";
-    let intent: string | null = null; // this tells the client to navigate
+    let reply =
+      "I'm not sure about that. You can ask me about my skills, projects, experience, or education.";
+    let intent: string | null = null;
 
-    if (/hi|hello|how are you|hey/i.test(lowerMsg)) {
-      reply = "Hello! I'm Muhammad Anas Qadri, an AI & Full-Stack Developer. How can I assist you today?";
-    } else if (/skill/i.test(lowerMsg)) {
+    // 👋 Greetings
+    if (/hi|hello|hey|salam|assalam|how are you/i.test(lowerMsg)) {
+      reply =
+        "Hey there! I'm **Shaheer Hassan**, a passionate Web & AI developer from Pakistan 🇵🇰. How can I assist you today?";
+    }
+
+    // 🧠 Skills
+    else if (/skill|technolog|tech stack/i.test(lowerMsg)) {
       lastIntent = "skills";
-      reply = `Here are my key skills: ${portfolioData.skills.join(", ")}. Do you want to see the full Skills Page?`;
-    } else if (/project/i.test(lowerMsg)) {
+      reply = `Here are my core skills: ${portfolioData.skills.join(
+        ", "
+      )}. Would you like to visit my full **Skills Page**?`;
+    }
+
+    // 🚀 Projects
+    else if (/project|portfolio|work/i.test(lowerMsg)) {
       lastIntent = "projects";
-      reply = `Some of my projects: ${portfolioData.projects.map((p) => p.title).join(", ")}. Do you want to visit my Projects Page?`;
-    } else if (/experience/i.test(lowerMsg)) {
+      reply = `Some of my recent projects include: ${portfolioData.projects
+        .map((p) => p.title)
+        .join(", ")}. Want to check out my **Projects Page**?`;
+    }
+
+    // 💼 Experience
+    else if (/experience|intern|work history|background/i.test(lowerMsg)) {
       lastIntent = "experience";
-      reply = `My experience includes: ${portfolioData.experience.map((exp) => `${exp.role} at ${exp.company}`).join(", ")}.`;
-    } else if (/education/i.test(lowerMsg)) {
+      reply = `Here’s a quick overview of my experience: ${portfolioData.experience
+        .map((exp) => `${exp.role} at ${exp.company}`)
+        .join("; ")}. Would you like to explore my **Experience Page**?`;
+    }
+
+    // 🎓 Education
+    else if (/education|study|university|degree/i.test(lowerMsg)) {
       lastIntent = "education";
-      reply = portfolioData.education;
-    } else if (/yes/i.test(lowerMsg) && lastIntent) {
-      // Instead of just sending text, send an intent to navigate
-      intent = lastIntent; 
-      reply = `Redirecting you to the ${lastIntent.charAt(0).toUpperCase() + lastIntent.slice(1)} Page...`;
-      lastIntent = null; // reset
+      reply = `I completed my **Bachelor’s in Information Technology** from **Quaid-e-Awam University of Engineering, Science & Technology (QUEST)**, batch 2021–2025.`;
+    }
+
+    // 🌐 Contact or Socials
+    else if (/contact|email|linkedin|github/i.test(lowerMsg)) {
+      reply = `You can reach me through:
+- 📧 Email: ${portfolioData.socials.email}
+- 💼 LinkedIn: ${portfolioData.socials.linkedin}
+- 🧠 GitHub: ${portfolioData.socials.github}`;
+    }
+
+    // 👍 Follow-up confirmation (Yes → navigate)
+    else if (/yes|sure|ok|yeah/i.test(lowerMsg) && lastIntent) {
+      intent = lastIntent;
+      reply = `Perfect! Redirecting you to my ${lastIntent
+        .charAt(0)
+        .toUpperCase()}${lastIntent.slice(1)} Page... 🚀`;
+      lastIntent = null;
+    }
+
+    // ❓Fallback for unknown queries
+    else if (/who|you|your name/i.test(lowerMsg)) {
+      reply =
+        "I'm Shaheer Hassan — a tech enthusiast who blends **AI, NLP, and modern web** to create smart, user-focused applications.";
     }
 
     return NextResponse.json({ reply, intent });
   } catch (error) {
     console.error("Chatbot API error:", error);
-    return NextResponse.json({ reply: "⚠️ Error processing request.", intent: null });
+    return NextResponse.json({
+      reply: "⚠️ Sorry, something went wrong while processing your request.",
+      intent: null,
+    });
   }
 }

@@ -186,9 +186,9 @@ const Hero = () => {
 
             <Image
 
-              src="/images/Gemini_Generated_Image_bfz6vfbfz6vfbfz6 .png.png"
+              src="/images/profile.png"
 
-              alt="Muhammad Anas Qadri"
+              alt="Shaheer Hassana"
 
               fill
 

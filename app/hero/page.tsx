@@ -188,7 +188,7 @@ const Hero = () => {
 
               src="/images/profile.png"
 
-              alt="Shaheer Hassana"
+              alt="Shaheer Hassan"
 
               fill
 
